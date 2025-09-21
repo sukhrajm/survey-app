@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 
+import static java.util.stream.Collectors.toList;
+
 public class ResponseRepo {
     public List<Response> responses;
 

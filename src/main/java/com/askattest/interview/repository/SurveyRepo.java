@@ -1,5 +1,6 @@
 package com.askattest.interview.repository;
 
+import com.askattest.interview.models.Question;
 import com.askattest.interview.models.Survey;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -19,6 +20,15 @@ public class SurveyRepo {
         return surveys.stream().filter(survey -> survey.id == surveyId)
                 .findFirst()
                 .orElse(null);
+    }
+
+    public Question findQuestion(int surveyId, int questionId) {
+        Survey survey = surveyById(surveyId);
+        if (survey != null) {
+            List<Question> questions = survey.questions;
+            return questions.stream().filter(question -> question.id == questionId).findFirst().orElse(null);
+        }
+        return null;
     }
 
     public List<Survey> listSurveys() {
